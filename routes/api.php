@@ -9,6 +9,9 @@ use App\Http\Controllers\Api\LikeController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
+Route::post('/', function () {
+    return response()->json(['message' => 'Welcome to the API']);
+});
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
