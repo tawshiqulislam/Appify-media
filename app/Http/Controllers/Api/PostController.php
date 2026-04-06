@@ -26,6 +26,12 @@ class PostController extends Controller
             ->orderBy('created_at', 'desc')
             ->cursorPaginate(15);
 
+        $posts->getCollection()->transform(function ($post) {
+            $post->likes_count = (int) $post->likes_count;
+            $post->comments_count = (int) $post->comments_count;
+            return $post;
+        });
+
         return PostResource::collection($posts);
     }
 
@@ -40,6 +46,7 @@ class PostController extends Controller
         }
 
         $post = Post::create($data);
+        $post->refresh();
         $post->load('user');
         $post->loadCount(['likes', 'comments']);
 
@@ -48,14 +55,11 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        // Check privacy
         if ($post->privacy === 'private' && $post->user_id !== Auth::id()) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
-
         $post->load(['user', 'comments.user', 'comments.replies.user']);
         $post->loadCount(['likes', 'comments']);
-
         return new PostResource($post);
     }
 

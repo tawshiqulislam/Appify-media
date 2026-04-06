@@ -12,7 +12,7 @@ class ReplyResource extends JsonResource
         return [
             'id' => $this->id,
             'content' => $this->content,
-            'user' => new UserResource($this->whenLoaded('user')),
+            'user' => new UserResource($this->user),
             'likes_count' => $this->whenCounted('likes', 0),
             'is_liked_by_user' => $this->when($request->user(), function() use ($request) {
                 return $this->isLikedBy($request->user()->id);

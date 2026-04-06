@@ -19,6 +19,7 @@ class CommentController extends Controller
             'content' => $request->content,
         ]);
 
+        $comment->refresh();
         $comment->load('user');
         $comment->loadCount('likes');
 

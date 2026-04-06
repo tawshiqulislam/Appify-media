@@ -19,6 +19,7 @@ class ReplyController extends Controller
             'content' => $request->content,
         ]);
 
+        $reply->refresh();
         $reply->load('user');
         $reply->loadCount('likes');
 

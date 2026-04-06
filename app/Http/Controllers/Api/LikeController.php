@@ -11,15 +11,14 @@ use App\Models\CommentLike;
 use App\Models\ReplyLike;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Resources\UserResource;
 
 class LikeController extends Controller
 {
-    // Post Like
     public function togglePostLike(Post $post)
     {
         $userId = Auth::id();
         $like = PostLike::where('user_id', $userId)->where('post_id', $post->id)->first();
-
         if ($like) {
             $like->delete();
             $liked = false;
@@ -27,19 +26,14 @@ class LikeController extends Controller
             PostLike::create(['user_id' => $userId, 'post_id' => $post->id]);
             $liked = true;
         }
-
         $count = $post->likes()->count();
-
-        return response()->json([
-            'liked' => $liked,
-            'likes_count' => $count
-        ]);
+        return response()->json(['liked' => $liked, 'likes_count' => $count]);
     }
 
     public function postLikes(Post $post)
     {
-        $likes = $post->likes()->with('user')->get()->pluck('user');
-        return response()->json($likes);
+        $users = $post->likes()->with('user')->get()->pluck('user');
+        return UserResource::collection($users);
     }
 
     // Comment Like
