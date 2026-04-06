@@ -1,58 +1,168 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📱 Social Media Application (Laravel + React)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack social media application built with **Laravel (Backend API)** and **React + Vite (Frontend)**.
+Users can create posts, like, comment, and reply in real-time with a modern UI.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Tech Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Backend
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* PHP ^8.3
+* Laravel ^13
 
-## Learning Laravel
+### Frontend
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* React ^19
+* Vite ^8
+* Axios
+* React Router
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## ⚙️ Requirements
 
-## Agentic Development
+Make sure your system has the following installed:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Backend Requirements
+
+* PHP >= 8.3
+* Composer
+* MySQL / MariaDB
+
+### Frontend Requirements
+
+* Node.js >= 18
+* npm >= 9
+
+---
+
+## 📦 Installation & Setup
+
+Follow these steps to run the project locally:
+
+---
+
+### 🔧 Backend Setup (Laravel)
+
+1. Clone the repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <your-repo-url>
+cd <project-folder>
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Install PHP dependencies
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Create `.env` file
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Configure database in `.env`
 
-## Security Vulnerabilities
+```env
+DB_DATABASE=your_database_name
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. Generate app key
 
-## License
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Run migrations
+
+```bash
+php artisan migrate
+```
+
+7. Start Laravel server
+
+```bash
+php artisan serve
+```
+
+Backend will run on:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+### 💻 Frontend Setup (React + Vite)
+
+1. Open a new terminal and go to frontend folder
+
+```bash
+cd ReactJS-social-frontend
+```
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Start development server
+
+```bash
+npm run dev
+```
+
+Frontend will run on:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🔗 API Configuration
+
+Make sure your frontend API base URL is pointing to Laravel backend.
+
+Example (Axios config):
+
+## baseURL: "http://127.0.0.1:8000/api"
+
+---
+
+## ✨ Features
+
+* 📝 Create Posts
+* ❤️ Like / Unlike Posts
+* 💬 Comment System
+* ↩️ Reply to Comments
+* 👀 View Likes Modal
+* ⚡ Optimistic UI Updates
+* 🔄 Real-time feel without reload
+
+---
+
+## 📌 Notes
+
+* Ensure backend is running before starting frontend
+* Use correct API base URL in frontend
+* Database must be created before migration
+
+---
+
+## 👨‍💻 Author
+
+Developed by **Md. Tawshiqul Islam Rafi**
+
+---
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
